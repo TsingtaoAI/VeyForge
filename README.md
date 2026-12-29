@@ -371,3 +371,41 @@ The product website is the primary entry point for trying the VeyForge experienc
 VeyForge is developed by TsingtaoAI for robotics developers, simulation engineers, embodied-intelligence teams, and intelligent-manufacturing organizations.
 
 For product access, technical collaboration, robot simulation, digital twins, batch asset generation, or private deployment, visit the [VeyForge product website](https://veyforge.tsingtaoai.com/).
+
+---
+
+## VeyForge 3.0 Iteration Results
+
+The latest iteration introduces **automatic physical parameter inference**, **three swappable asset pipelines**, and the **Harness RSI recursive self-improvement framework**.
+
+### What Changed
+
+- **Physics-first assets**: mass, friction, density, inertia, and center of mass are automatically estimated from object characteristics — no manual tuning required.
+- **Pipeline selection by complexity**: single-DOF objects use the existing VeyForge chain; multi-DOF simple objects use Harness RSI; multi-DOF complex objects use the full VeyForge 3.0 chain (GLB → Harness RSI → USDA).
+- **Harness RSI**: a fixed-model, iterative-harness framework that improves the asset generation system itself through experience, evaluation, and gated updates.
+
+### Pipeline Comparison
+
+| Dimension | ① Existing VeyForge | ② Harness RSI | ③ VeyForge 3.0 |
+|---|---|---|---|
+| **Input** | Image | Image | Image |
+| **Process** | Image → GLB → USDA | Image → Harness RSI → USDA | Image → GLB → Harness RSI → USDA |
+| **Best for** | Single-DOF objects | Multi-DOF simple/boxy | Multi-DOF complex |
+| **Visual fidelity** | Highest | Good | Highest |
+| **Physics richness** | Basic | Full | Full + structure |
+
+### Harness RSI Framework
+
+![Harness RSI Framework](docs/assets/harness-rsi-framework.jpeg)
+
+Harness RSI operates on a simple principle: **the model stays fixed, the harness improves**. Through a three-stage loop — experience generation, evaluation & diagnosis, and controlled update with validation gating — the system continuously improves its own operational framework.
+
+### USDA Output Comparison
+
+![USDA Comparison](docs/assets/v30-usda-comparison.png)
+
+Pipeline ③ produces USDA files with richer physical and structural properties compared to Pipeline ①.
+
+### Learn More
+
+For detailed iteration results, pipeline selection guides, and technical documentation, see [docs/iteration-v3.0.md](docs/iteration-v3.0.md).
