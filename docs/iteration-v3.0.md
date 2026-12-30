@@ -112,6 +112,30 @@ VeyForge 3.0 includes a **browser-based interactive viewer** for inspecting and 
 - **Coordinate axes**: display transform gizmos for each part
 - **Bounding boxes**: show collision volumes and spatial extents
 
+### Example: Interactive Cabinet
+
+The cabinet example demonstrates joint-level control — doors can be rotated open/closed via sliders, layers can be toggled to isolate components, and wireframe mode reveals the underlying collision geometry.
+
+![Interactive Cabinet](assets/interior-cabinet.png)
+
+### Example: Interactive Dresser
+
+The dresser showcases multi-layer decomposition — each drawer is a separate articulated part that can be manipulated independently.
+
+![Interactive Dresser](assets/interactive-dresser.png)
+
+### Example: Layered Box Structure
+
+Complex objects are decomposed into hierarchical parts with parent-child joint relationships.
+
+![Layered Box](assets/layered-box.png)
+
+### Example: Chair with Joints
+
+The chair model shows how SIMART identifies articulated components — seat, backrest, and legs are separate parts with defined joint axes.
+
+![Chair 3D View](assets/chair-3d-view.png)
+
 ### Technical Chain
 
 ![Technical Chain](assets/technical-chain.png)

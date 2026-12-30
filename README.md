@@ -395,15 +395,33 @@ The latest iteration introduces **automatic physical parameter inference**, **th
 | **Visual fidelity** | Highest | Good | Highest |
 | **Physics richness** | Basic | Full | Full + structure |
 
-### Interactive Asset Examples
+### Interactive Asset Visualization
 
-Generated assets can be inspected and manipulated in a browser-based viewer:
+VeyForge 3.0 includes a **browser-based interactive viewer** for inspecting and manipulating generated assets. Built on Three.js, the viewer supports joint-level interaction, layer control, wireframe mode, coordinate axes, and bounding box visualization.
+
+#### Example: Interactive Cabinet
+
+The cabinet demonstrates joint-level control — doors rotate via sliders, layers toggle independently, and wireframe reveals collision geometry.
 
 ![Interactive Cabinet](docs/assets/interior-cabinet.png)
 
+#### Example: Interactive Dresser
+
+The dresser showcases multi-layer decomposition — each drawer is a separate articulated part.
+
 ![Interactive Dresser](docs/assets/interactive-dresser.png)
 
-![Layered Box Structure](docs/assets/layered-box.png)
+#### Example: Layered Box Structure
+
+Complex objects decompose into hierarchical parts with parent-child joint relationships.
+
+![Layered Box](docs/assets/layered-box.png)
+
+#### Example: Chair with Joints
+
+The chair shows SIMART's articulated component identification — seat, backrest, and legs as separate parts.
+
+![Chair 3D View](docs/assets/chair-3d-view.png)
 
 ### Harness RSI Framework
 
