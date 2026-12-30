@@ -390,11 +390,7 @@ VeyForge 3.0 将 3D 资产制作从外观可视化推进到可交互的仿真资
 
 https://github.com/user-attachments/assets/447de3d1-5818-4bd4-af13-9db4c77bbfbc
 
-[直接播放或下载 VeyForge 3.0 宣传视频](https://github.com/user-attachments/assets/447de3d1-5818-4bd4-af13-9db4c77bbfbc)
-
-<p align="center">
-  <img src="assets/veyforge-3.0/cover-portrait.png" alt="VeyForge 3.0 竖版封面" width="360" />
-</p>
+可使用播放器菜单播放或下载视频。
 
 产品简介：[下载 VeyForge 3.0 产品简介 PDF](assets/veyforge-3.0/veyforge-3-intro.pdf)。
 
