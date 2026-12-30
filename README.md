@@ -376,6 +376,32 @@ For product access, technical collaboration, robot simulation, digital twins, ba
 
 ## VeyForge 3.0 Iteration Results
 
+### VeyForge 3.0 简介与宣传视频
+
+VeyForge 3.0 将 3D 资产制作从外观可视化推进到可交互的仿真资产。针对普通模型进入仿真后缺少物理属性、物体不能铰接或无法参与接触交互的问题，3.0 支持物理参数自动推断与铰链结构推导，并可生成 Isaac Sim 可加载的仿真资产。
+
+据随项目提供的产品简介，生成流程约 40 秒，支持私有化部署，并已完成国家网信办深度合成算法备案。
+
+<p align="center">
+  <img src="assets/veyforge-3.0/cover-landscape.png" alt="VeyForge 3.0：让 3D 资产真正走入物理世界" width="1000" />
+</p>
+
+宣传视频：
+
+https://github.com/user-attachments/assets/447de3d1-5818-4bd4-af13-9db4c77bbfbc
+
+[直接播放或下载 VeyForge 3.0 宣传视频](https://github.com/user-attachments/assets/447de3d1-5818-4bd4-af13-9db4c77bbfbc)
+
+<p align="center">
+  <img src="assets/veyforge-3.0/cover-portrait.png" alt="VeyForge 3.0 竖版封面" width="360" />
+</p>
+
+产品简介：[下载 VeyForge 3.0 产品简介 PDF](assets/veyforge-3.0/veyforge-3-intro.pdf)。
+
+---
+
+## VeyForge 3.0 Iteration Results
+
 The latest iteration introduces **automatic physical parameter inference**, **three swappable asset pipelines**, and the **Harness RSI recursive self-improvement framework**.
 
 ### What Changed
