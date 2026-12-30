@@ -366,12 +366,6 @@ The product website is the primary entry point for trying the VeyForge experienc
   </tr>
 </table>
 
-## About TsingtaoAI
-
-VeyForge is developed by TsingtaoAI for robotics developers, simulation engineers, embodied-intelligence teams, and intelligent-manufacturing organizations.
-
-For product access, technical collaboration, robot simulation, digital twins, batch asset generation, or private deployment, visit the [VeyForge product website](https://veyforge.tsingtaoai.com/).
-
 ---
 
 ## VeyForge 3.0 Iteration Results
@@ -438,3 +432,11 @@ Pipeline ③ produces USDA files with richer physical and structural properties 
 ### Learn More
 
 For detailed iteration results, pipeline selection guides, interactive viewer documentation, and technical details, see [docs/iteration-v3.0.md](docs/iteration-v3.0.md).
+
+---
+
+## About TsingtaoAI
+
+VeyForge is developed by TsingtaoAI for robotics developers, simulation engineers, embodied-intelligence teams, and intelligent-manufacturing organizations.
+
+For product access, technical collaboration, robot simulation, digital twins, batch asset generation, or private deployment, visit the [VeyForge product website](https://veyforge.tsingtaoai.com/).
