@@ -1,6 +1,6 @@
 # VeyForge 3.0 Iteration Results
 
-This document summarizes the latest iteration of VeyForge 3.0, focused on **physical parameter optimization**, **swappable asset generation pipelines**, and **Harness RSI (Recursive Self-Improvement)** integration.
+This document summarizes the latest iteration of VeyForge 3.0, focused on **physical parameter optimization**, **swappable asset generation pipelines**, **interactive asset visualization**, and **Harness RSI (Recursive Self-Improvement)** integration.
 
 ---
 
@@ -29,12 +29,19 @@ VeyForge 3.0 supports three interchangeable asset production pipelines, selectab
 | **Input** | Image | Image | Image |
 | **Process** | Image → GLB → USDA | Image → Harness RSI (auto physics) → USDA | Image → GLB → Harness RSI → USDA |
 | **Output** | USDA with physics | USDA with physics + structure | USDA with physics + structure |
+| **Visual Fidelity** | Highest | Good | Highest |
+| **Physics Richness** | Basic | Full | Full + structure |
 
-### Video Demonstrations
+### Visual Examples
 
-- `20261010_113410.mp4` — Pipeline ① output
-- `20261029_210618.mp4` — Pipeline ② output
-- `20261029_210953.mp4` — Pipeline ③ output
+**Original Image:**
+![Original](assets/3d-modeling-tool.png)
+
+**3D Model Preview:**
+![3D Preview](assets/chair-3d-view.png)
+
+**USDA Output:**
+![USDA Output](assets/v30-usda-comparison.png)
 
 ### Selection Guide by Object Type
 
@@ -63,17 +70,75 @@ VeyForge GLB → Preprocessing → Particulate Inference → build_articulation_
 - Supports collision bodies, joints, and multi-rigid-body assembly
 - Produces complete, interactive physical structures
 
-### Example Videos
+### Pipeline Flowchart
 
-- `20261021-1221-44.4763147.mp4` — Input image
-- `20261021-1231-27.7242860.mp4` — USDA output
-- `40916c2cd845e292aa6568fd542f0336_raw.mp4` — Simulation result 1
-- `1225f0313665968a7fd2e5d5b3b9527e_raw.mp4` — Simulation result 2
-- `e40f34a9822a02ee23e2ae9950c8a678.mp4` — Additional validation
+![Pipeline Flowchart](assets/pipeline-flowchart.png)
+
+### Interactive Asset Examples
+
+**Cabinet with doors:**
+![Cabinet Interior](assets/interior-cabinet.png)
+
+**Dresser with drawers:**
+![Dresser Interactive](assets/interactive-dresser.png)
+
+**Layered box structure:**
+![Layered Box](assets/layered-box.png)
+
+**Chair with joints:**
+![Chair 3D View](assets/chair-3d-view.png)
+
+### Technical Findings
+
+![Technical Findings](assets/technical-findings.png)
+
+Key discoveries from the iteration:
+
+- **Welding breaks door seams**: pre-welding GLB fragments destroys articulation boundaries
+- **Fragmentation ≠ needs welding**: use `--no_strict` mode to skip constraints instead
+- **VRAM is the hard bottleneck**: model weights ≈1.85GiB; resolution scaling hits single-GPU limits
+
+![GPU Memory](assets/gpu-memory.png)
 
 ---
 
-## 4. Harness RSI: Recursive Self-Improvement Framework
+## 4. Interactive Asset Visualization
+
+VeyForge 3.0 includes a **browser-based interactive viewer** for inspecting and manipulating generated assets. Built on Three.js, the viewer supports:
+
+- **Joint-level interaction**: drag sliders to rotate parts around joint axes
+- **Layer control**: toggle visibility of individual parts (API 0, API 1, etc.)
+- **Wireframe mode**: visualize mesh topology and collision boundaries
+- **Coordinate axes**: display transform gizmos for each part
+- **Bounding boxes**: show collision volumes and spatial extents
+
+### Technical Chain
+
+![Technical Chain](assets/technical-chain.png)
+
+The five-stage pipeline:
+
+1. **Format conversion**: `usd_to_glb.py` parses USDA → GLB (bypasses trimesh USD limitations)
+2. **Normalization**: `process_raw_objects.py` centers and scales to unit size
+3. **SIMART inference**: `run_simart.sh` runs MLLM + 3D VQ-VAE for joint decomposition
+4. **Viewer preprocessing**: `prepare_viewer.py` merges OBJ parts into unified GLB
+5. **Interaction**: `viewer.py` provides Three.js-based browser interaction
+
+### Known Limitations
+
+![Joint Decomposition Issues](assets/joint-decomposition-fail.png)
+
+Current joint decomposition works but semantic accuracy is limited:
+
+- **Cookie box** → identified as "scissors" (2 parts, 1 rotating joint)
+- **Thermos** → identified as "knife" (2 parts, 1 rotating joint)
+- **Tea caddy** → identified as "wall lamp" (2 parts, 1 rotating joint)
+
+**Root cause**: SIMART training set focuses on articulated rigid bodies (doors, drawers, scissors, lamps). Static enclosed goods on shelves don't match the training distribution — this is a task mismatch, not a technical failure.
+
+---
+
+## 5. Harness RSI: Recursive Self-Improvement Framework
 
 ![Harness RSI Framework](assets/harness-rsi-framework.jpeg)
 
@@ -110,23 +175,13 @@ Evaluated-and-passed H_k+1 flows back to become the starting point for the next 
 
 ---
 
-## 5. Visual Comparison: USDA Outputs
-
-The following comparison shows USDA outputs from different pipelines for the same object (a tissue pack on an office chair):
-
-![USDA Comparison](assets/v30-usda-comparison.png)
-
-Left: Pipeline ① (existing VeyForge) — basic USDA with physics parameters.  
-Right: Pipeline ③ (VeyForge 3.0) — enhanced USDA with richer structural and physical properties.
-
----
-
 ## 6. Key Takeaways
 
 1. **Physics-first asset generation**: VeyForge 3.0 bridges the gap between visual 3D assets and physically simulatable objects.
 2. **Modular pipeline design**: three swappable chains accommodate different object complexities without forcing a one-size-fits-all approach.
-3. **Harness RSI integration**: the recursive self-improvement framework enables continuous enhancement of the asset generation harness itself.
-4. **Production-ready outputs**: USDA files with complete physics properties are directly usable in Isaac Sim and downstream robotics workflows.
+3. **Interactive visualization**: browser-based viewer enables joint-level inspection and manipulation of generated assets.
+4. **Harness RSI integration**: the recursive self-improvement framework enables continuous enhancement of the asset generation harness itself.
+5. **Production-ready outputs**: USDA files with complete physics properties are directly usable in Isaac Sim and downstream robotics workflows.
 
 ---
 

@@ -376,12 +376,13 @@ For product access, technical collaboration, robot simulation, digital twins, ba
 
 ## VeyForge 3.0 Iteration Results
 
-The latest iteration introduces **automatic physical parameter inference**, **three swappable asset pipelines**, and the **Harness RSI recursive self-improvement framework**.
+The latest iteration introduces **automatic physical parameter inference**, **three swappable asset pipelines**, **interactive asset visualization**, and the **Harness RSI recursive self-improvement framework**.
 
 ### What Changed
 
 - **Physics-first assets**: mass, friction, density, inertia, and center of mass are automatically estimated from object characteristics — no manual tuning required.
 - **Pipeline selection by complexity**: single-DOF objects use the existing VeyForge chain; multi-DOF simple objects use Harness RSI; multi-DOF complex objects use the full VeyForge 3.0 chain (GLB → Harness RSI → USDA).
+- **Interactive visualization**: browser-based Three.js viewer supports joint-level manipulation, layer control, wireframe mode, and bounding box inspection.
 - **Harness RSI**: a fixed-model, iterative-harness framework that improves the asset generation system itself through experience, evaluation, and gated updates.
 
 ### Pipeline Comparison
@@ -393,6 +394,16 @@ The latest iteration introduces **automatic physical parameter inference**, **th
 | **Best for** | Single-DOF objects | Multi-DOF simple/boxy | Multi-DOF complex |
 | **Visual fidelity** | Highest | Good | Highest |
 | **Physics richness** | Basic | Full | Full + structure |
+
+### Interactive Asset Examples
+
+Generated assets can be inspected and manipulated in a browser-based viewer:
+
+![Interactive Cabinet](docs/assets/interior-cabinet.png)
+
+![Interactive Dresser](docs/assets/interactive-dresser.png)
+
+![Layered Box Structure](docs/assets/layered-box.png)
 
 ### Harness RSI Framework
 
@@ -408,4 +419,4 @@ Pipeline ③ produces USDA files with richer physical and structural properties 
 
 ### Learn More
 
-For detailed iteration results, pipeline selection guides, and technical documentation, see [docs/iteration-v3.0.md](docs/iteration-v3.0.md).
+For detailed iteration results, pipeline selection guides, interactive viewer documentation, and technical details, see [docs/iteration-v3.0.md](docs/iteration-v3.0.md).
